@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Позаботиться о себе можно за минуту — вайрфрейм лендинга RUNGEL</title>
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wire: {
+              bg: 'hsl(0 0% 100%)',
+              surface: 'hsl(0 0% 96%)',
+              border: 'hsl(0 0% 88%)',
+              muted: 'hsl(0 0% 62%)',
+              text: 'hsl(0 0% 26%)',
+              dark: 'hsl(0 0% 13%)',
+            }
+          },
+          borderRadius: { wire: '0.375rem' }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body { @apply bg-wire-bg text-wire-text; font-family: system-ui, -apple-system, sans-serif; }
+      h1, h2, h3 { @apply text-wire-dark font-bold; text-wrap: balance; }
+      section[id] { scroll-margin-top: 4rem; }
+      :focus-visible { outline: 3px solid hsl(0 0% 13%); outline-offset: 3px; }
+    }
+    @layer components {
+      .wrap { @apply max-w-6xl mx-auto px-5 md:px-8; }
+      .h2 { @apply text-3xl md:text-5xl leading-tight; }
+      .btn { @apply inline-flex items-center justify-center min-h-[48px] px-6 py-3 bg-wire-dark text-white font-medium rounded-wire hover:bg-wire-text transition-colors; }
+      .btn2 { @apply inline-flex items-center justify-center min-h-[48px] px-6 py-3 border border-wire-dark text-wire-dark font-medium rounded-wire hover:bg-wire-surface transition-colors; }
+      .field { @apply w-full min-h-[48px] px-4 py-3 bg-white border border-wire-muted rounded-wire text-wire-dark; }
+      .photo { @apply flex items-center justify-center text-center p-6 bg-wire-surface border border-dashed border-wire-muted rounded-wire text-sm; }
+      .tile { @apply flex flex-col justify-between gap-5 p-5 md:p-6 bg-wire-surface border border-wire-border rounded-2xl; }
+    }
+    [x-cloak] { display: none !important; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+
+<body x-data="page">
+
+  <!-- ===== СЛУЖЕБНАЯ ПОЛОСА (не часть лендинга) ===== -->
+  <div class="bg-wire-dark text-white text-xs">
+    <div class="wrap py-2 flex items-center justify-between gap-4">
+      <span>Вайрфрейм, версия 5: подарок для команды, польза и цифры. Черновик для обсуждения, заявки с формы не отправляются</span>
+    </div>
+  </div>
+
+  <!-- ===== ШАПКА ===== -->
+  <header data-block="header" class="sticky top-0 z-40 bg-wire-bg border-b border-wire-border" @keydown.escape="menu = false">
+    <div class="wrap h-14 flex items-center justify-between gap-6">
+      <a href="#top" class="font-bold tracking-wide text-wire-dark">RUNGEL</a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm" aria-label="Разделы">
+        <template x-for="l in links" :key="l[0]"><a :href="l[0]" x-text="l[1]" class="hover:text-wire-dark hover:underline"></a></template>
+        <a href="#order" class="px-4 py-2 bg-wire-dark text-white rounded-wire hover:bg-wire-text">Запросить расчёт</a>
+      </nav>
+      <button class="lg:hidden min-h-[44px] px-2 text-sm font-medium" @click="menu = !menu" :aria-expanded="menu" aria-controls="mobile-menu" x-text="menu ? 'Закрыть' : 'Меню'">Меню</button>
+    </div>
+    <nav id="mobile-menu" x-show="menu" x-cloak class="lg:hidden absolute inset-x-0 top-full border-y border-wire-border bg-wire-bg px-5 py-2" aria-label="Разделы">
+      <template x-for="l in links" :key="l[0]"><a :href="l[0]" x-text="l[1]" @click="menu = false" class="block py-3 border-b border-wire-border"></a></template>
+      <a href="#order" @click="menu = false" class="block py-3 font-semibold text-wire-dark">Запросить расчёт</a>
+      <a href="tel:+79009237999" class="block py-3">8 900 923-79-99</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== 1. ПЕРВЫЙ ЭКРАН ===== -->
+    <section data-block="hero" x-ref="hero" class="pt-6 pb-12 md:py-14">
+      <div class="wrap grid lg:grid-cols-2 gap-7 lg:gap-12 items-center">
+        <div>
+          <p class="inline-block mb-5 px-3 py-1.5 bg-wire-dark text-white rounded-wire font-semibold md:text-lg lg:text-base">Корпоративные подарки сотрудникам, клиентам и партнёрам</p>
+          <h1 class="text-[2.35rem] md:text-6xl leading-[1.08] mb-5">Позаботиться о себе можно за минуту</h1>
+          <p class="text-lg md:text-2xl leading-snug mb-7 max-w-xl">Ягодный гель RUNGEL с витаминами и минералами. Открыли стик и съели, вода не нужна.</p>
+          <dl class="grid grid-cols-3 gap-4 mb-7 max-w-xl text-sm md:text-base">
+            <div class="border-t-2 border-wire-dark pt-3"><dt class="text-xl md:text-2xl font-bold text-wire-dark">14 стиков</dt><dd>в каждой коробке</dd></div>
+            <div class="border-t-2 border-wire-dark pt-3"><dt class="text-xl md:text-2xl font-bold text-wire-dark">2 990 ₽</dt><dd>коробка в розницу, за объём скидка</dd></div>
+            <div class="border-t-2 border-wire-dark pt-3"><dt class="text-xl md:text-2xl font-bold text-wire-dark">Ваш логотип</dt><dd>считаем отдельно</dd></div>
+          </dl>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="#order" class="btn w-full sm:w-auto">Запросить расчёт</a>
+            <a href="tel:+79009237999" class="hidden md:inline underline underline-offset-4">8 900 923-79-99</a>
+          </div>
+        </div>
+        <img src="../images/hero-v5.jpg" width="1920" height="1080" alt="Коллеги на офисной кухне разбирают коробки с гелем RUNGEL, держат стики и смеются" class="w-full aspect-[4/3] object-cover object-left rounded-wire">
+      </div>
+    </section>
+
+    <!-- ===== 2. ЗАДАЧА ===== -->
+    <section data-block="why" id="why" class="py-14 md:py-24 bg-wire-dark text-white">
+      <div class="wrap">
+        <h2 class="h2 !text-white max-w-3xl mb-5">На себя вечно не хватает времени</h2>
+        <p class="text-lg md:text-xl max-w-2xl mb-10 md:mb-16">Обед на бегу, зарядка с понедельника, витамины забыты в шкафу. Для таких дней есть гель: открыл, съел и пошёл дальше.</p>
+        <ul class="grid md:grid-cols-3 gap-7 md:gap-12">
+          <li class="border-t border-white/50 pt-5"><h3 class="!text-white text-xl md:text-2xl mb-2">Порция уже отмерена</h3><p>Один стик в день, считать ничего не нужно.</p></li>
+          <li class="border-t border-white/50 pt-5"><h3 class="!text-white text-xl md:text-2xl mb-2">Ничего не нужно готовить</h3><p>Не надо разводить, заваривать или запивать.</p></li>
+          <li class="border-t border-white/50 pt-5"><h3 class="!text-white text-xl md:text-2xl mb-2">Помещается в карман</h3><p>Можно съесть на работе, в дороге или на прогулке.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 3. ЦЕНА РАБОЧЕГО ДНЯ ===== -->
+    <section data-block="cost" id="cost" class="py-16 md:py-24 bg-wire-surface">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-10 md:mb-14">
+          <h2 class="h2 lg:col-span-7">Рабочий день сотрудника стоит дороже набора</h2>
+          <p class="lg:col-span-5 md:text-lg">Когда человек болеет, первые три дня больничного оплачивает компания. Сравните, сколько стоит это рабочее время и сколько стоит подарок.</p>
+        </div>
+        <!-- длина полос в одном масштабе: 14 716 ₽ = 100% -->
+        <dl class="space-y-7 md:space-y-9">
+          <div><dt class="mb-2 md:text-lg">Набор RUNGEL, 14 стиков, розничная цена</dt><dd class="flex items-center gap-4"><span class="h-12 md:h-16 bg-wire-dark rounded-wire shrink-0" style="width:20.32%"></span><b class="text-2xl md:text-4xl text-wire-dark whitespace-nowrap">2 990 ₽</b></dd></div>
+          <div><dt class="mb-2 md:text-lg">Один рабочий день сотрудника</dt><dd class="flex items-center gap-4"><span class="h-12 md:h-16 bg-wire-muted rounded-wire shrink-0" style="width:33.33%"></span><b class="text-2xl md:text-4xl text-wire-dark whitespace-nowrap">≈ 4 905 ₽</b></dd></div>
+          <div><dt class="mb-2 md:text-lg">Три рабочих дня</dt><dd class="flex items-center justify-end h-12 md:h-16 px-4 bg-wire-muted rounded-wire"><b class="text-2xl md:text-4xl text-wire-dark whitespace-nowrap">≈ 14 716 ₽</b></dd></div>
+        </dl>
+        <div class="mt-10 md:mt-14 grid md:grid-cols-2 gap-6 md:gap-12 border-t border-wire-dark pt-6">
+          <p class="md:text-lg text-wire-dark font-medium">Гель не лечит и не гарантирует, что никто не заболеет. Но цифры помогают понять масштаб: забота о человеке стоит меньше, чем один его рабочий день.</p>
+          <p class="text-sm">Как считали: средняя начисленная зарплата в России в августе 2026 года, 103 014 ₽ по данным Росстата, делим на 21 рабочий день. Это примерная цена рабочего времени, а не размер пособия по больничному.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. СОСТАВ ===== -->
+    <section data-block="gel" id="gel" class="py-16 md:py-24">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-8 md:mb-12">
+          <h2 class="h2 lg:col-span-6">Что внутри стика</h2>
+          <p class="lg:col-span-6 md:text-xl"><b class="text-wire-dark">Половина суточной нормы</b> шести витаминов и селена. Вот сколько обычной еды понадобилось бы, чтобы получить столько же каждого вещества.</p>
+        </div>
+        <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <li class="tile !gap-4"><svg viewBox="0 0 64 64" class="w-14 h-14 md:w-16 md:h-16 text-wire-dark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="17"/><path d="M32 15v34M15 32h34M20 20l24 24M44 20L20 44"/></svg><div><p class="text-lg md:text-xl font-bold text-wire-dark leading-tight mb-1">Почти половина апельсина</p><p class="text-sm mb-3">56 г</p><p class="border-t border-wire-border pt-3"><b class="text-wire-dark">Витамин C</b><br>30 мг в стике</p></div></li>
+          <li class="tile !gap-4"><svg viewBox="0 0 64 64" class="w-14 h-14 md:w-16 md:h-16 text-wire-dark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M41 23c5 5 3 10-2 14L13 53c-2 1-4-1-3-3l16-26c4-5 10-6 15-1z"/><path d="M41 23l12-3M41 23l3-12M41 23l10-11M25 33l5 5M20 42l4 4"/></svg><div><p class="text-lg md:text-xl font-bold text-wire-dark leading-tight mb-1">Небольшая морковь</p><p class="text-sm mb-3">48 г</p><p class="border-t border-wire-border pt-3"><b class="text-wire-dark">Витамин A</b><br>400 мкг в стике</p></div></li>
+          <li class="tile !gap-4"><svg viewBox="0 0 64 64" class="w-14 h-14 md:w-16 md:h-16 text-wire-dark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14c-2 20 10 36 34 36 3 0 4-4 1-5C34 42 24 32 20 13c-1-3-6-2-6 1z"/><path d="M24 11c4 14 13 23 28 26 3 1 3 5 0 6"/></svg><div><p class="text-lg md:text-xl font-bold text-wire-dark leading-tight mb-1">Больше двух бананов</p><p class="text-sm mb-3">270 г</p><p class="border-t border-wire-border pt-3"><b class="text-wire-dark">Витамин B₆</b><br>1 мг в стике</p></div></li>
+          <li class="tile !gap-4"><svg viewBox="0 0 64 64" class="w-14 h-14 md:w-16 md:h-16 text-wire-dark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 56V26M32 8c14 10 16 26 0 38C16 34 18 18 32 8z"/><path d="M32 30l8-7M32 38l9-8M32 30l-8-7M32 38l-9-8"/></svg><div><p class="text-lg md:text-xl font-bold text-wire-dark leading-tight mb-1">Две горсти шпината</p><p class="text-sm mb-3">52 г</p><p class="border-t border-wire-border pt-3"><b class="text-wire-dark">Витамин B₉</b><br>0,1 мг в стике</p></div></li>
+          <li class="tile !gap-4"><svg viewBox="0 0 64 64" class="w-14 h-14 md:w-16 md:h-16 text-wire-dark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h28l-4 44H22z"/><path d="M20 32c6-3 10 3 24 0"/></svg><div><p class="text-lg md:text-xl font-bold text-wire-dark leading-tight mb-1">Полстакана молока</p><p class="text-sm mb-3">110 г</p><p class="border-t border-wire-border pt-3"><b class="text-wire-dark">Витамин B₁₂</b><br>0,5 мкг в стике</p></div></li>
+          <li class="tile !gap-4"><svg viewBox="0 0 64 64" class="w-14 h-14 md:w-16 md:h-16 text-wire-dark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 24h36v6H10z"/><path d="M13 30l4 26h22l4-26"/><path d="M33 24l9-14c2-4 8-1 6 3l-7 11"/><path d="M20 42h16"/></svg><div><p class="text-lg md:text-xl font-bold text-wire-dark leading-tight mb-1">Стакан йогурта</p><p class="text-sm mb-3">192 г, обогащённый витамином D</p><p class="border-t border-wire-border pt-3"><b class="text-wire-dark">Витамин D₃</b><br>2,5 мкг в стике</p></div></li>
+          <li class="tile !gap-4"><svg viewBox="0 0 64 64" class="w-14 h-14 md:w-16 md:h-16 text-wire-dark" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8c9 10 12 20 12 27a12 12 0 01-24 0c0-7 3-17 12-27z"/><path d="M22 20v18M16 28v9M28 28v9"/><path d="M42 22c8 8 12 16 12 23a11 11 0 01-20 6"/><path d="M43 33v13"/></svg><div><p class="text-lg md:text-xl font-bold text-wire-dark leading-tight mb-1">Две горсти семечек</p><p class="text-sm mb-3">66 г без скорлупы</p><p class="border-t border-wire-border pt-3"><b class="text-wire-dark">Селен</b><br>35 мкг в стике</p></div></li>
+          <li class="bg-wire-dark text-white rounded-2xl p-5 md:p-6 flex flex-col justify-between gap-5"><p class="text-lg">А это один стик</p><div><p class="text-4xl md:text-5xl font-bold leading-none mb-2">45 г</p><p>20 ккал. Похож на мягкое желе с клюквой и хвойным ароматом.</p></div></li>
+        </ul>
+
+        <h3 class="text-xl md:text-2xl mt-12 md:mt-16 mb-5">Зачем они организму</h3>
+        <ul class="grid md:grid-cols-3 gap-6 md:gap-10">
+          <li class="border-t border-wire-dark pt-4"><b class="block text-wire-dark text-lg mb-1">Витамин A</b>Способствует поддержанию нормального состояния кожи и слизистых.</li>
+          <li class="border-t border-wire-dark pt-4"><b class="block text-wire-dark text-lg mb-1">Витамин B₆</b>Способствует нормальной работе нервной системы.</li>
+          <li class="border-t border-wire-dark pt-4"><b class="block text-wire-dark text-lg mb-1">Витамин D₃</b>Способствует усвоению кальция и фосфора.</li>
+        </ul>
+
+        <h3 class="text-xl md:text-2xl mt-12 md:mt-16 mb-5">Что ещё в составе</h3>
+        <ul class="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-6">
+          <li><b class="block text-wire-dark">Клюква</b>Концентрат сока даёт ягодный вкус.</li>
+          <li><b class="block text-wire-dark">Пихта</b>Экстракт сибирской пихты даёт хвойный аромат.</li>
+          <li><b class="block text-wire-dark">Топинамбур</b>Сироп отвечает за сладость.</li>
+          <li><b class="block text-wire-dark">Цинк, 1,5 мг</b>10% суточной нормы.</li>
+          <li class="col-span-2 lg:col-span-1"><b class="block text-wire-dark">Дигидрокверцетин, 12,5 мг</b>Флавоноид из древесины лиственницы, половина адекватного уровня потребления.</li>
+        </ul>
+        <div class="mt-10">
+        <details id="composition" class="border-y border-wire-dark group">
+          <summary class="py-5 cursor-pointer font-semibold text-wire-dark">Полный состав, хранение и ограничения</summary>
+          <div class="grid md:grid-cols-2 gap-8 md:gap-14 pb-8">
+            <div class="space-y-4">
+              <p>Вода, сироп топинамбура, сок клюквенный концентрированный, экстракт пихты сибирской (концентрат кубовый, фитонцидная вытяжка), дигидрокверцетин, витамины A, B₆, B₉, B₁₂, C, D₃, бисглицинат цинка, ферментолизат селенсодержащих дрожжей, гелеобразователи (каррагенан, конжаковая камедь), цитрат калия, сорбат калия.</p>
+              <p>В одном стике 20 ккал / 90 кДж, углеводы 5,5 г.</p>
+              <p>Хранить при температуре от +2 до +25 °C, 12 месяцев. Открытый стик хранить в холодильнике не больше суток.</p>
+              <p>Возможна индивидуальная непереносимость компонентов.</p>
+            </div>
+            <table class="w-full text-sm self-start">
+              <thead><tr class="border-b border-wire-dark text-left"><th class="py-2 font-semibold">В одном стике, 45 г</th><th class="py-2 text-right font-semibold">Количество</th><th class="py-2 text-right font-semibold">% нормы*</th></tr></thead>
+              <tbody>
+                <template x-for="r in nutrients" :key="r[0]"><tr class="border-b border-wire-border"><td class="py-2" x-text="r[0]"></td><td class="py-2 text-right" x-text="r[1]"></td><td class="py-2 text-right" x-text="r[2]"></td></tr></template>
+              </tbody>
+              <tfoot><tr><td colspan="3" class="pt-3 text-xs">* Рекомендуемое суточное потребление, ТР ТС 022/2011. Для дигидрокверцетина — адекватный уровень потребления, единые требования ЕАЭС.</td></tr></tfoot>
+            </table>
+          </div>
+        </details>
+        </div>
+        <p class="mt-4 text-xs">Вес продуктов примерный, посчитан по базе USDA FoodData Central. Каждое сравнение относится только к одному веществу.</p>
+      </div>
+    </section>
+
+    <!-- ===== 5. ПРОИЗВОДИТЕЛЬ ===== -->
+    <section data-block="maker" id="maker" class="pb-16 md:pb-24">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          <div class="lg:col-span-7">
+            <h2 class="h2 mb-5">Мы начинали с марафонов</h2>
+            <div class="space-y-4 md:text-lg">
+              <p>На дистанции некогда возиться с едой: она должна быть вкусной, помещаться в карман и открываться на ходу. Такими мы делали первые гели, для бегунов. Сейчас их едят ещё лыжники, триатлонисты и альпинисты.</p>
+              <p>Потом сделали гели на каждый день: на работу, в дорогу, на прогулку. Открываются они так же легко, но углеводов в них меньше, зато есть набор витаминов.</p>
+              <p>Рецептуру разработали в партнёрстве с Сибирским государственным медицинским университетом. Гели делаем сами, на своём производстве в Томске.</p>
+            </div>
+            <p class="photo !p-3 mt-6 w-52 h-16">Знак SIBMED</p>
+          </div>
+          <div class="lg:col-span-5 photo h-64 lg:h-[27rem]"><span>Фото: производство в Томске</span></div>
+        </div>
+
+        <dl class="mt-10 md:mt-14 grid sm:grid-cols-3 gap-6 md:gap-10">
+          <div class="border-t-2 border-wire-dark pt-4"><dt class="text-3xl md:text-4xl font-bold text-wire-dark mb-1">9 гелей</dt><dd>Семь для спорта и два на каждый день: «Иммунный» и «Энергия».</dd></div>
+          <div class="border-t-2 border-wire-dark pt-4"><dt class="text-3xl md:text-4xl font-bold text-wire-dark mb-1">Томск</dt><dd>Производство на проспекте Развития, 26е. Отсюда же отправляем заказы.</dd></div>
+          <div class="border-t-2 border-wire-dark pt-4"><dt class="text-3xl md:text-4xl font-bold text-wire-dark mb-1">На стартах</dt><dd>Среди наших партнёров Томский марафон и «Сибирский трейл».</dd></div>
+        </dl>
+
+        <div class="mt-10 md:mt-14 grid lg:grid-cols-12 gap-10 lg:gap-14">
+          <div class="lg:col-span-7">
+            <h3 class="text-xl md:text-2xl mb-5">Что спортсмены говорят о наших спортивных гелях</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <figure class="tile"><blockquote>«Мне нравится их консистенция, вкус не приторный и горло не дерёт, очень приятные гели».</blockquote><figcaption class="text-sm"><b class="block text-wire-dark">Елена Мельникова</b>мастер спорта международного класса по альпинизму</figcaption></figure>
+              <figure class="tile"><blockquote>«Вкус в меру сладкий, не приторный, после употребления не хочется запить водой».</blockquote><figcaption class="text-sm"><b class="block text-wire-dark">Татьяна Ульянова</b>легкоатлет, трейлраннер</figcaption></figure>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <h3 class="text-xl md:text-2xl mb-5">Кто за это отвечает</h3>
+            <ul class="grid grid-cols-3 gap-4 text-sm">
+            <li><img src="../images/ivan-gusakov.webp" width="450" height="600" loading="lazy" alt="" class="w-full rounded-wire grayscale mb-2"><b class="text-wire-dark">Иван Гусаков</b><br>директор</li>
+            <li><img src="../images/dmitry-salyatov.webp" width="450" height="600" loading="lazy" alt="" class="w-full rounded-wire grayscale mb-2"><b class="text-wire-dark">Дмитрий Салятов</b><br>директор по науке и технологиям</li>
+            <li><img src="../images/mikhail-moiseenko.webp" width="450" height="600" loading="lazy" alt="" class="w-full rounded-wire grayscale mb-2"><b class="text-wire-dark">Михаил Моисеенко</b><br>директор по развитию</li>
+          </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. НАБОР ===== -->
+    <section data-block="set" id="set" class="py-16 md:py-24 bg-wire-surface">
+      <div class="wrap">
+        <div class="max-w-3xl mb-8 md:mb-12">
+          <h2 class="h2 mb-4">Набор с вашим логотипом</h2>
+          <p class="md:text-lg">Это коробка с 14 стиками геля «Иммунный» с пихтой и клюквой. Добавим на неё логотип вашей компании и поздравление. Такой подарок не останется пылиться на полке: его съедят.</p>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-8">
+            <!-- передняя сторона коробки и подписи к её частям -->
+            <div class="grid grid-cols-[minmax(0,1fr)_6.5rem] sm:grid-cols-[minmax(0,1fr)_12rem] text-xs sm:text-sm" aria-live="polite">
+              <div class="p-4 sm:p-8 pb-0 sm:pb-0 bg-white border-2 border-b-0 border-wire-dark rounded-t-wire">
+                <div class="bg-wire-dark text-white p-4 sm:p-6 sm:w-3/4">
+                  <p class="text-xl sm:text-3xl font-bold tracking-wide">RUNGEL</p>
+                  <p class="sm:text-lg">Иммунный, пихта и клюква</p>
+                </div>
+              </div>
+              <div class="pt-10 sm:pt-16"><div class="relative pt-2 pl-2 sm:pl-4 border-t border-wire-dark before:absolute before:-top-[4px] before:-left-1 before:w-[7px] before:h-[7px] before:rounded-full before:bg-wire-dark"><b class="block text-wire-dark">Наша этикетка</b>Внутри 14 стиков, по одному в день</div></div>
+
+              <div class="px-4 sm:px-8 py-6 sm:py-10 bg-white border-x-2 border-wire-dark">
+                <p class="flex items-center justify-center text-center min-h-[5rem] sm:min-h-[7rem] px-3 py-2 border-2 border-dashed border-wire-muted rounded-wire text-lg sm:text-3xl font-bold text-wire-dark [overflow-wrap:anywhere]" x-text="company.trim() || 'Логотип вашей компании'">Логотип вашей компании</p>
+              </div>
+              <div class="pt-14 sm:pt-20"><div class="relative pt-2 pl-2 sm:pl-4 border-t border-wire-dark before:absolute before:-top-[4px] before:-left-1 before:w-[7px] before:h-[7px] before:rounded-full before:bg-wire-dark"><b class="block text-wire-dark">Ваш логотип</b>На передней стороне коробки</div></div>
+
+              <div class="relative pb-6 sm:pb-10 bg-white border-2 border-t-0 border-wire-dark rounded-b-wire">
+                <div class="h-5 sm:h-7 bg-wire-muted" aria-hidden="true"></div>
+                <div class="relative mx-auto w-[82%] sm:w-3/5 -mt-1 pt-8 pb-5 px-4 sm:px-6 bg-white border-2 border-wire-dark rounded-xl text-center">
+                  <span class="absolute top-2.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full border-2 border-wire-dark" aria-hidden="true"></span>
+                  <p class="text-sm sm:text-lg leading-snug text-wire-dark [text-wrap:balance]" x-text="greetings[to]"></p>
+                </div>
+              </div>
+              <div class="pt-14 sm:pt-20"><div class="relative pt-2 pl-2 sm:pl-4 border-t border-wire-dark before:absolute before:-top-[4px] before:-left-1 before:w-[7px] before:h-[7px] before:rounded-full before:bg-wire-dark"><b class="block text-wire-dark">Ваше поздравление</b>Бирка на ленте</div></div>
+            </div>
+            <p class="mt-4 text-sm">Это схема коробки. Настоящий макет согласуем с вами до печати. Логотип и поздравление считаем отдельно от цены набора.</p>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6">
+            <h3 class="text-xl md:text-2xl">Примерьте на свою компанию</h3>
+            <div>
+              <label for="company" class="block font-medium text-wire-dark mb-2">Название компании</label>
+              <input id="company" type="text" maxlength="40" class="field" x-model="company" autocomplete="organization">
+            </div>
+            <fieldset>
+              <legend class="font-medium text-wire-dark mb-2">Кому подарок</legend>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="k in Object.keys(greetings)" :key="k">
+                  <label class="inline-flex items-center min-h-[44px] px-4 border border-wire-text rounded-wire cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px]" :class="to === k ? 'bg-wire-dark text-white' : 'bg-white'"><input type="radio" name="to" class="sr-only" :value="k" x-model="to"><span x-text="k"></span></label>
+                </template>
+              </div>
+            </fieldset>
+            <a href="#order" class="btn w-full">Запросить расчёт с логотипом</a>
+            <figure class="pt-2">
+              <img src="../images/box-in-hands.webp" width="1656" height="1410" loading="lazy" alt="Коробка RUNGEL с новогодним рисунком, красной лентой и биркой «С заботой о вашей команде»" class="w-full rounded-wire">
+              <figcaption class="mt-2 text-sm">Пример: новогоднее оформление</figcaption>
+            </figure>
+          </div>
+        </div>
+        <dl class="mt-10 md:mt-14 grid md:grid-cols-3 gap-8 md:gap-10">
+          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">Как добавим логотип</dt><dd>До 500 коробок — наклейкой. Если коробок больше 500, напечатаем свою, с вашим логотипом.</dd></div>
+          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">Где будет поздравление</dt><dd>На бирке, наклейке или открытке. Можем вложить и 14 коротких пожеланий, по одному к каждому стику.</dd></div>
+          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">К 23 Февраля и 8 Марта</dt><dd>Закажите за 14⁠–⁠30 дней до праздника. Если нужна своя коробка, ещё на 10 дней раньше.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 7. СТОИМОСТЬ И ЗАКАЗ ===== -->
+    <section data-block="price" id="price" class="py-16 md:py-24">
+      <div class="wrap">
+        <h2 class="h2 mb-6 md:mb-8">Сколько стоит набор</h2>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-5xl md:text-8xl font-bold leading-none text-wire-dark whitespace-nowrap">2 990 ₽</p>
+            <p class="mt-4 md:text-lg max-w-xl">Это розничная цена коробки с 14 стиками. На большой заказ дадим скидку: напишите, сколько нужно коробок, и мы назовём вашу цену.</p>
+            <p class="mt-3 max-w-xl">Логотип, поздравление и доставку считаем отдельно: их цена зависит от количества, оформления и города.</p>
+          </div>
+          <div class="shrink-0 flex flex-col gap-2 md:items-center">
+            <a href="#order" class="btn w-full md:w-auto">Запросить расчёт</a>
+            <a href="#order" @click="sample = true; sent = false" class="inline-flex items-center justify-center min-h-[44px] underline underline-offset-4 text-wire-dark">Попробовать до заказа</a>
+          </div>
+        </div>
+
+        <h3 class="text-2xl md:text-3xl mt-14 md:mt-20 mb-6">Как заказать</h3>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          <li class="border-t-2 border-wire-dark pt-4"><b class="block text-3xl md:text-4xl text-wire-dark mb-3">1</b><h4 class="font-semibold text-wire-dark text-lg mb-1">Заявка</h4><p>Вы называете количество, город и дату.</p></li>
+          <li class="border-t-2 border-wire-dark pt-4"><b class="block text-3xl md:text-4xl text-wire-dark mb-3">2</b><h4 class="font-semibold text-wire-dark text-lg mb-1">Расчёт</h4><p>Уточняем детали, считаем стоимость и подтверждаем срок.</p></li>
+          <li class="border-t-2 border-wire-dark pt-4"><b class="block text-3xl md:text-4xl text-wire-dark mb-3">3</b><h4 class="font-semibold text-wire-dark text-lg mb-1">Макет</h4><p>Вместе согласуем, как будет выглядеть коробка.</p></li>
+          <li class="border-t-2 border-wire-dark pt-4"><b class="block text-3xl md:text-4xl text-wire-dark mb-3">4</b><h4 class="font-semibold text-wire-dark text-lg mb-1">Отправка</h4><p>Изготовим, соберём и отправим в ваш город.</p></li>
+        </ol>
+
+        <div class="mt-10 md:mt-12" role="img" aria-label="Весь заказ занимает 14–30 дней, своя коробка с печатью добавляет ещё 10 дней">
+          <div class="flex gap-1 text-sm md:text-base">
+            <p class="basis-3/4 bg-wire-dark text-white rounded-l-wire px-4 py-4"><b class="block text-xl md:text-2xl">14–30 дней</b>закладывайте на весь заказ</p>
+            <p class="basis-1/4 min-w-[7.5rem] border-2 border-dashed border-wire-muted rounded-r-wire px-3 py-4"><b class="block text-xl md:text-2xl text-wire-dark">+10 дней</b>если печатаем свою коробку</p>
+          </div>
+        </div>
+
+        <h3 class="text-2xl md:text-3xl mt-14 md:mt-20 mb-6">Условия</h3>
+        <dl class="grid md:grid-cols-2 md:gap-x-12 border-b border-wire-border">
+          <template x-for="t in terms" :key="t[0]">
+            <div class="grid sm:grid-cols-[10rem_minmax(0,1fr)] gap-1 sm:gap-6 py-4 border-t border-wire-border"><dt class="font-semibold text-wire-dark" x-text="t[0]"></dt><dd x-text="t[1]"></dd></div>
+          </template>
+        </dl>
+
+        <div class="mt-14 md:mt-20 bg-wire-surface rounded-2xl p-5 md:p-10">
+          <h3 class="text-2xl md:text-3xl mb-2">Нужно согласовать с руководителем?</h3>
+          <p class="mb-6">Короткий текст о главном: перешлите его в мессенджер или по почте.</p>
+          <div class="bg-white border border-wire-border rounded-2xl rounded-tl-none max-w-2xl p-5 md:p-8 whitespace-pre-line break-words" x-ref="pitch" x-text="pitch"></div>
+          <div class="mt-5 grid grid-cols-2 sm:flex sm:flex-wrap gap-3">
+            <template x-for="s in share" :key="s[0]"><a :href="s[1]" :target="s[1].startsWith('mailto') ? null : '_blank'" rel="noopener" class="btn !px-5" x-text="s[0]" :aria-label="'Отправить: ' + s[0]"></a></template>
+            <button type="button" class="btn2 !px-5 col-span-2" @click="copy()" x-text="copied ? 'Скопировано' : 'Скопировать текст'">Скопировать текст</button>
+          </div>
+          <p class="sr-only" role="status" x-text="copied ? 'Текст скопирован' : ''"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. ДОСТАВКА И ОПЛАТА ===== -->
+    <section data-block="delivery" id="delivery" class="pb-16 md:pb-24">
+      <div class="wrap">
+        <h2 class="h2 mb-8 md:mb-12">Доставка и оплата</h2>
+        <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+          <div class="border-2 border-wire-dark rounded-2xl p-5 md:p-8">
+            <h3 class="text-2xl md:text-3xl mb-5">Доставка</h3>
+            <dl class="space-y-4">
+              <div class="border-t border-wire-border pt-4"><dt class="font-semibold text-wire-dark">Откуда и куда</dt><dd>Отправляем из Томска по всей России.</dd></div>
+              <div class="border-t border-wire-border pt-4"><dt class="font-semibold text-wire-dark">Сколько стоит</dt><dd>Зависит от города и количества коробок. Сумму назовём в расчёте, доставку оплачиваете вы.</dd></div>
+              <div class="border-t border-wire-border pt-4"><dt class="font-semibold text-wire-dark">Несколько городов или дат</dt><dd>Перечислите их в заявке. Уточним условия у службы доставки, согласуем график и посчитаем.</dd></div>
+            </dl>
+          </div>
+          <div class="border-2 border-wire-dark rounded-2xl p-5 md:p-8">
+            <h3 class="text-2xl md:text-3xl mb-5">Оплата</h3>
+            <dl class="space-y-4">
+              <div class="border-t border-wire-border pt-4"><dt class="font-semibold text-wire-dark">Как платить</dt><dd>По договору и счёту. Счёт пришлём, когда согласуем количество, оформление и доставку.</dd></div>
+              <div class="border-t border-wire-border pt-4"><dt class="font-semibold text-wire-dark">НДС</dt><dd>Не платим, поэтому налог сверху не добавляем.</dd></div>
+              <div class="border-t border-wire-border pt-4"><dt class="font-semibold text-wire-dark">Документы</dt><dd>Договор, счёт и закрывающие документы. Если бухгалтерии нужно что-то ещё, напишите в заявке.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. ВОПРОСЫ ===== -->
+    <section data-block="faq" id="faq" class="py-16 md:py-24 bg-wire-surface">
+      <div class="wrap">
+        <h2 class="h2 mb-8 md:mb-12">Что ещё спрашивают</h2>
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          <template x-for="(col, c) in [faq.slice(0, 1), faq.slice(1)]" :key="c">
+          <div class="flex flex-col gap-10">
+          <template x-for="g in col" :key="g.title">
+            <div>
+              <h3 class="text-xl md:text-2xl mb-4" x-text="g.title"></h3>
+              <template x-for="q in g.items" :key="q.q">
+                <details class="border-t border-wire-muted">
+                  <summary class="py-4 cursor-pointer text-wire-dark font-medium" x-text="q.q"></summary>
+                  <p class="pb-5 pr-6"><span x-text="q.a"></span> <template x-if="q.link"><a href="#composition" @click="openComposition()" class="underline underline-offset-4">Полный состав</a></template></p>
+                </details>
+              </template>
+            </div>
+          </template>
+          </div>
+          </template>
+        </div>
+        <p class="mt-12 md:mt-16 border-t border-wire-dark pt-6 md:text-lg">Нужны регулярные поставки в офис или спортивной команде? Расскажите о задаче, предложим состав и график. <a href="#order" @click="regular = true" class="underline underline-offset-4 text-wire-dark font-medium">Обсудить поставки</a></p>
+      </div>
+    </section>
+
+    <!-- ===== 10. ЗАЯВКА ===== -->
+    <section data-block="order" id="order" x-ref="order" class="py-16 md:py-24">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-12 border-2 border-wire-dark rounded-2xl overflow-hidden">
+          <div class="lg:col-span-4 bg-wire-dark text-white p-6 md:p-10 flex flex-col gap-10 [&_:focus-visible]:outline-white">
+            <div>
+              <h2 class="!text-white text-3xl md:text-4xl leading-tight mb-4">Рассчитаем ваш заказ</h2>
+              <p>Не знаете точное количество или дату? Оставьте контакт, поможем определиться.</p>
+            </div>
+            <div>
+              <h3 class="!text-white text-lg mb-4">Что будет дальше</h3>
+              <ol class="space-y-4">
+                <li class="border-t border-white/40 pt-3">Свяжемся с вами и уточним детали</li>
+                <li class="border-t border-white/40 pt-3">Назовём сумму и срок</li>
+                <li class="border-t border-white/40 pt-3">Согласуем макет, если нужен логотип</li>
+              </ol>
+            </div>
+            <div class="lg:mt-auto">
+              <p class="mb-2">Удобнее поговорить?</p>
+              <p class="text-xl md:text-2xl font-semibold whitespace-nowrap"><a href="tel:+79009237999">8 900 923-79-99</a></p>
+              <p class="mt-1"><a href="mailto:rop@rungel.ru" class="underline underline-offset-4">rop@rungel.ru</a></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 p-6 md:p-10">
+          <form x-show="!sent" @submit.prevent="submit()" novalidate class="flex flex-col gap-6">
+            <p x-show="regular" x-cloak class="flex items-center justify-between gap-4 bg-wire-surface border border-wire-border rounded-wire px-4 py-2">Тема: регулярные поставки <button type="button" @click="regular = false" class="min-h-[44px] underline">Убрать</button></p>
+
+            <div class="grid sm:grid-cols-2 gap-x-5 gap-y-6 items-start">
+              <div>
+                <label for="contact" class="block font-medium text-wire-dark mb-2">Телефон или почта</label>
+                <input id="contact" x-ref="contact" x-model="contact" @input="errors.contact = false" type="text" class="field" :class="errors.contact && '!border-2 !border-wire-dark'" :aria-invalid="errors.contact" aria-describedby="contact-error" required>
+                <p id="contact-error" x-show="errors.contact" x-cloak role="alert" class="mt-2 font-medium text-wire-dark">Проверьте телефон или почту: по ним мы пришлём расчёт.</p>
+              </div>
+              <div><label for="name" class="block font-medium text-wire-dark mb-2">Как вас зовут <span class="font-normal text-sm">по желанию</span></label><input id="name" type="text" class="field" autocomplete="name"></div>
+              <div><label for="qty" class="block font-medium text-wire-dark mb-2">Сколько наборов <span class="font-normal text-sm">можно примерно</span></label><input id="qty" type="text" inputmode="numeric" placeholder="Например, 50" class="field"></div>
+              <div><label for="city" class="block font-medium text-wire-dark mb-2">Город <span class="font-normal text-sm">если знаете</span></label><input id="city" type="text" class="field" autocomplete="address-level2"></div>
+            </div>
+
+            <fieldset>
+              <legend class="font-medium text-wire-dark mb-2">К какой дате</legend>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="w in ['23 Февраля', '8 Марта', 'Другая дата', 'Пока не знаю']" :key="w">
+                  <label class="inline-flex items-center min-h-[44px] px-4 border border-wire-text rounded-wire cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px]" :class="when === w && 'bg-wire-dark text-white'"><input type="radio" name="when" class="sr-only" :value="w" x-model="when"><span x-text="w"></span></label>
+                </template>
+              </div>
+              <div x-show="when === 'Другая дата'" x-cloak class="mt-3"><label for="date" class="block mb-2">Когда наборы должны быть у вас</label><input id="date" type="date" class="field sm:w-60"></div>
+            </fieldset>
+
+            <div class="grid sm:grid-cols-2 gap-x-5 gap-y-6 items-start">
+              <div><label for="company2" class="block font-medium text-wire-dark mb-2">Компания <span class="font-normal text-sm">по желанию</span></label><input id="company2" type="text" maxlength="40" class="field" x-model.lazy="company"></div>
+              <div><label for="comment" class="block font-medium text-wire-dark mb-2">Комментарий <span class="font-normal text-sm">по желанию</span></label><textarea id="comment" rows="1" class="field" placeholder="Повод, оформление, вопросы"></textarea></div>
+            </div>
+            <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="sample" x-model="sample" class="mt-1 w-5 h-5 shrink-0 accent-black"><span><b class="font-medium text-wire-dark">Хочу попробовать гель до заказа.</b> Об условиях договоримся, когда свяжемся.</span></label>
+            <div class="border-t border-wire-border pt-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" x-ref="consent" x-model="consent" @change="errors.consent = false" class="mt-1 w-5 h-5 shrink-0 accent-black" :aria-invalid="errors.consent" aria-describedby="consent-error" required><span>Согласен на обработку персональных данных. <a href="#" @click.prevent class="underline underline-offset-4">Политика</a></span></label>
+              <p id="consent-error" x-show="errors.consent" x-cloak role="alert" class="mt-2 font-medium text-wire-dark">Отметьте согласие, без него мы не можем принять заявку.</p>
+            </div>
+            <button type="submit" class="btn w-full md:w-auto shrink-0">Получить расчёт</button>
+            </div>
+          </form>
+
+          <div x-show="sent" x-cloak x-ref="done" tabindex="-1" >
+            <h3 class="text-3xl mb-4">Заявка у нас</h3>
+            <p class="mb-6">Свяжемся с вами, уточним детали и пришлём расчёт. Если что-то изменится, звоните или пишите.</p>
+            <button type="button" class="btn2" @click="sent = false">Вернуть форму (для показа)</button>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer data-block="footer" class="border-t border-wire-border py-8 pb-24 md:pb-8 text-sm">
+    <div class="wrap flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <span>RUNGEL, Томск. ООО «ШАУЧА», ИНН 7017488830</span>
+      <span class="flex flex-wrap gap-x-6 gap-y-2"><a href="#delivery" class="underline underline-offset-4">Доставка и оплата</a><a href="https://rungel.ru" class="underline underline-offset-4">rungel.ru</a><a href="#" @click.prevent class="underline underline-offset-4">Политика обработки данных</a></span>
+    </div>
+  </footer>
+
+  <!-- ===== ПАНЕЛЬ НА ТЕЛЕФОНЕ ===== -->
+  <div x-show="bar" x-cloak class="md:hidden fixed inset-x-0 bottom-0 z-30 bg-wire-bg border-t border-wire-dark px-5 py-2 flex items-center justify-between gap-4">
+    <span class="leading-tight"><b class="block text-wire-dark">2 990 ₽</b><span class="text-xs">за объём скидка</span></span><a href="#order" class="btn !px-5 !py-2">Запросить расчёт</a>
+  </div>
+
+  <script>
+    document.addEventListener('alpine:init', () => Alpine.data('page', () => ({
+      menu: false, bar: false, company: '', to: 'Сотрудникам', copied: false,
+      contact: '', consent: false, when: 'Пока не знаю', regular: false, sample: false, sent: false,
+      errors: { contact: false, consent: false },
+      links: [['#gel', 'Состав'], ['#maker', 'О нас'], ['#set', 'Набор'], ['#price', 'Стоимость'], ['#delivery', 'Доставка и оплата'], ['#faq', 'Вопросы']],
+      greetings: {
+        'Сотрудникам': 'Спасибо за всё, что мы сделали вместе. Берегите себя.',
+        'Партнёрам': 'Спасибо за доверие. Пусть общих планов прибавится, а согласований станет меньше.',
+        'Клиентам': 'Спасибо, что выбираете нас. Нам нравится с вами работать.'
+      },
+      nutrients: [
+        ['Витамин A', '400 мкг', '50'], ['Витамин B₆', '1 мг', '50'], ['Витамин B₉', '0,1 мг', '50'],
+        ['Витамин B₁₂', '0,5 мкг', '50'], ['Витамин C', '30 мг', '50'], ['Витамин D₃', '2,5 мкг', '50'],
+        ['Цинк', '1,5 мг', '10'], ['Селен', '35 мкг', '50'], ['Дигидрокверцетин', '12,5 мг', '50']
+      ],
+      terms: [
+        ['Входит в 2 990 ₽', 'Коробка и 14 стиков геля «Иммунный»'],
+        ['Считаем отдельно', 'Логотип, поздравление и доставку'],
+        ['Минимальный заказ', 'Одна коробка'],
+        ['Скидка', 'За объём. Размер зависит от количества коробок, назовём в расчёте']
+      ],
+      faq: [
+        { title: 'О геле', items: [
+          { q: 'Это лекарство или БАД?', a: 'Ни то ни другое. Это пищевой продукт.' },
+          { q: 'Какой он на вкус?', a: 'Похож на мягкое желе. Клюквенный сок даёт ягодный вкус, экстракт пихты — хвойный аромат.' },
+          { q: 'Сколько стиков можно съесть в день?', a: 'Мы советуем один. Больше двух в день есть не нужно.' },
+          { q: 'Чем гель отличается от витаминов в баночке?', a: 'Форматом. Это ягодный гель: его едят, запивать не нужно, порция отмерена. Если вы уже принимаете витамины, сравните состав и дозы.', link: true },
+          { q: 'Эффект исследовали?', a: 'Готовый гель пока не исследовали. Поэтому мы рассказываем о составе и не обещаем результата.' },
+          { q: 'Всем ли подойдёт?', a: 'Возможна индивидуальная непереносимость компонентов, поэтому проверьте состав.', link: true },
+          { q: 'Сколько хранится?', a: '12 месяцев при температуре от +2 до +25 °C. Открытый стик храните в холодильнике не больше суток.' },
+          { q: 'Есть другие гели?', a: 'В наборе «Иммунный» с пихтой и клюквой. Есть ещё «Энергия», у неё больше ограничений. Расскажем, если спросите в заявке.' } ] },
+        { title: 'О заказе', items: [
+          { q: 'Можно попробовать до заказа?', a: 'Да. Отметьте это в заявке, и мы договоримся об условиях.' },
+          { q: 'Можно заказать без логотипа?', a: 'Да, хоть одну коробку.' },
+          { q: 'Какие есть документы на продукт?', a: 'Декларация о соответствии на пищевой продукт. Копию можно попросить в заявке.' } ] }
+      ],
+      pageUrl: 'https://rungel.ru',
+      get share() {
+        const e = encodeURIComponent, text = this.pitch;
+        // Telegram добавляет ссылку сам, поэтому строку с ней убираем из текста
+        const tg = text.replace(/\n+Подробности: \S+$/, '');
+        return [
+          ['Telegram', `https://t.me/share/url?url=${e(this.pageUrl)}&text=${e(tg)}`],
+          ['WhatsApp', `https://wa.me/?text=${e(text)}`],
+          ['MAX', `https://max.ru/:share?text=${e(text)}`],
+          ['Почта', `mailto:?subject=${e('Корпоративный подарок: ягодный гель RUNGEL')}&body=${e(text.replace(/\n/g, '\r\n'))}`]
+        ];
+      },
+      get pitch() {
+        return 'Ягодный гель RUNGEL — подарок, который съедят, а не уберут в шкаф.\n\nВ стике половина суточной нормы шести витаминов и селена. Запивать не нужно.\n\nВ коробке 14 стиков, в розницу 2 990 ₽, за объём скидка. Логотип, поздравление и доставка отдельно.\n\nДелают в Томске, рецептура разработана в партнёрстве с СибГМУ.\n\nПодробности: ' + this.pageUrl;
+      },
+      init() {
+        const seen = { hero: true, order: false };
+        const watch = (el, key) => new IntersectionObserver(es => {
+          const e = es.at(-1);
+          seen[key] = e.isIntersecting || (key === 'order' && e.boundingClientRect.top < 0);
+          this.bar = !seen.hero && !seen.order;
+        }).observe(el);
+        watch(this.$refs.hero, 'hero'); watch(this.$refs.order, 'order');
+      },
+      openComposition() { document.getElementById('composition').open = true; },
+      async copy() {
+        try { await navigator.clipboard.writeText(this.pitch); }
+        catch {
+          const r = document.createRange(); r.selectNodeContents(this.$refs.pitch);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+          if (!document.execCommand('copy')) return;
+        }
+        this.copied = true; setTimeout(() => this.copied = false, 2500);
+      },
+      submit() {
+        const v = this.contact.trim();
+        this.errors.contact = !(/^\S+@\S+\.\S+$/.test(v) || (/^[\d\s()+-]+$/.test(v) && v.replace(/\D/g, '').length >= 10));
+        this.errors.consent = !this.consent;
+        if (this.errors.contact) return this.$refs.contact.focus();
+        if (this.errors.consent) return this.$refs.consent.focus();
+        this.sent = true;
+        this.$nextTick(() => { this.$refs.done.focus({ preventScroll: true }); this.$refs.order.scrollIntoView(); });
+      }
+    })));
+  </script>
+</body>
+</html>
