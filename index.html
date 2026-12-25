@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Позаботиться о себе можно за минуту — вайрфрейм лендинга RUNGEL</title>
+  <title>Корпоративный подарок с пользой — вайрфрейм лендинга RUNGEL</title>
   <link rel="icon" href="data:,">
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -41,6 +41,7 @@
       .btn2 { @apply inline-flex items-center justify-center min-h-[48px] px-6 py-3 border border-wire-dark text-wire-dark font-medium rounded-wire hover:bg-wire-surface transition-colors; }
       .field { @apply w-full min-h-[48px] px-4 py-3 bg-white border border-wire-muted rounded-wire text-wire-dark; }
       .photo { @apply flex items-center justify-center text-center p-6 bg-wire-surface border border-dashed border-wire-muted rounded-wire text-sm; }
+      .callout { @apply relative pt-2 pl-2 sm:pl-4 border-t border-wire-dark before:absolute before:-top-[4px] before:-left-1 before:w-[7px] before:h-[7px] before:rounded-full before:bg-wire-dark; }
       .tile { @apply flex flex-col justify-between gap-5 p-5 md:p-6 bg-wire-surface border border-wire-border rounded-2xl; }
     }
     [x-cloak] { display: none !important; }
@@ -54,7 +55,7 @@
   <!-- ===== СЛУЖЕБНАЯ ПОЛОСА (не часть лендинга) ===== -->
   <div class="bg-wire-dark text-white text-xs">
     <div class="wrap py-2 flex items-center justify-between gap-4">
-      <span>Вайрфрейм, версия 5: подарок для команды, польза и цифры. Черновик для обсуждения, заявки с формы не отправляются</span>
+      <span>Вайрфрейм, версия 6: подарок с пользой под любой повод. Черновик для обсуждения, заявки с формы не отправляются</span>
     </div>
   </div>
 
@@ -81,9 +82,9 @@
     <section data-block="hero" x-ref="hero" class="pt-6 pb-12 md:py-14">
       <div class="wrap grid lg:grid-cols-2 gap-7 lg:gap-12 items-center">
         <div>
-          <p class="inline-block mb-5 px-3 py-1.5 bg-wire-dark text-white rounded-wire font-semibold md:text-lg lg:text-base">Корпоративные подарки сотрудникам, клиентам и партнёрам</p>
-          <h1 class="text-[2.35rem] md:text-6xl leading-[1.08] mb-5">Позаботиться о себе можно за минуту</h1>
-          <p class="text-lg md:text-2xl leading-snug mb-7 max-w-xl">Ягодный гель RUNGEL с витаминами и минералами. Открыли стик и съели — запивать не нужно.</p>
+          <p class="inline-block mb-5 px-3 py-1.5 bg-wire-dark text-white rounded-wire font-semibold md:text-lg lg:text-base">Сотрудникам, клиентам и партнёрам</p>
+          <h1 class="text-[2.1rem] md:text-5xl xl:text-[3.4rem] leading-[1.08] mb-5">Корпоративный подарок с пользой: ягодный гель с витаминами</h1>
+          <p class="text-lg md:text-2xl leading-snug mb-7 max-w-xl">В каждом стике половина суточной нормы шести витаминов и селена. Открыли и съели — запивать не нужно.</p>
           <dl class="grid grid-cols-3 gap-4 mb-7 max-w-xl text-sm md:text-base">
             <div class="border-t-2 border-wire-dark pt-3"><dt class="text-xl md:text-2xl font-bold text-wire-dark">14 стиков</dt><dd>в каждой коробке</dd></div>
             <div class="border-t-2 border-wire-dark pt-3"><dt class="text-xl md:text-2xl font-bold text-wire-dark">2 990 ₽</dt><dd>коробка в розницу, за объём скидка</dd></div>
@@ -101,8 +102,8 @@
     <!-- ===== 2. ЗАДАЧА ===== -->
     <section data-block="why" id="why" class="py-14 md:py-24 bg-wire-dark text-white">
       <div class="wrap">
-        <h2 class="h2 !text-white max-w-3xl mb-5">На себя вечно не хватает времени</h2>
-        <p class="text-lg md:text-xl max-w-2xl mb-10 md:mb-16">Обед на бегу, зарядка с понедельника, витамины забыты в шкафу. Для таких дней есть гель: открыл, съел и пошёл дальше.</p>
+        <h2 class="h2 !text-white max-w-3xl mb-5">Позаботиться о себе можно за минуту</h2>
+        <p class="text-lg md:text-xl max-w-2xl mb-10 md:mb-16">А времени на себя вечно не хватает: обед на бегу, зарядка с понедельника, витамины забыты в шкафу. Для таких дней есть гель: открыл, съел и пошёл дальше.</p>
         <ul class="grid md:grid-cols-3 gap-7 md:gap-12">
           <li class="border-t border-white/50 pt-5"><h3 class="!text-white text-xl md:text-2xl mb-2">Порция уже отмерена</h3><p>Один стик в день, считать ничего не нужно.</p></li>
           <li class="border-t border-white/50 pt-5"><h3 class="!text-white text-xl md:text-2xl mb-2">Ничего не нужно готовить</h3><p>Не надо разводить, заваривать или запивать.</p></li>
@@ -188,8 +189,121 @@
       </div>
     </section>
 
-    <!-- ===== 5. ПРОИЗВОДИТЕЛЬ ===== -->
-    <section data-block="maker" id="maker" class="pb-16 md:pb-24">
+    <!-- ===== 5. НАБОР И ПОВОДЫ ===== -->
+    <section data-block="set" id="set" class="py-16 md:py-24 bg-wire-surface">
+      <div class="wrap">
+        <div class="max-w-3xl mb-8 md:mb-12">
+          <h2 class="h2 mb-4">Оформим под ваш повод</h2>
+          <p class="md:text-lg">В коробке 14 стиков геля «Иммунный» с пихтой и клюквой. Это пищевой продукт, не лекарство и не БАД. Добавим логотип, наклейку к празднику и открытку с поздравлением. Выберите повод и посмотрите, что может получиться.</p>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-5 space-y-7">
+            <fieldset>
+              <legend class="font-medium text-wire-dark mb-2">Какой повод</legend>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="k in Object.keys(occasions)" :key="k">
+                  <label class="inline-flex items-center min-h-[44px] px-4 border border-wire-text rounded-wire cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px]" :class="occasion === k ? 'bg-wire-dark text-white' : 'bg-white'"><input type="radio" name="occasion" class="sr-only" :value="k" x-model="occasion" @click="pickOccasion(k)"><span x-text="k"></span></label>
+                </template>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-medium text-wire-dark mb-2">Кому подарок</legend>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="k in recipients" :key="k">
+                  <label class="inline-flex items-center min-h-[44px] px-4 border border-wire-text rounded-wire cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px]" :class="to === k ? 'bg-wire-dark text-white' : 'bg-white'"><input type="radio" name="to" class="sr-only" :value="k" x-model="to"><span x-text="k"></span></label>
+                </template>
+              </div>
+            </fieldset>
+            <div>
+              <label for="company" class="block font-medium text-wire-dark mb-2">Название компании</label>
+              <input id="company" type="text" maxlength="40" class="field" x-model="company" autocomplete="organization">
+            </div>
+            <a href="#order" @click="pickOccasion(occasion)" class="btn w-full">Запросить расчёт с оформлением</a>
+            <p class="text-sm">Логотип, наклейку и открытку считаем отдельно от цены набора. Макет согласуем с вами до печати.</p>
+          </div>
+
+          <!-- передняя сторона коробки и подписи к её частям -->
+          <div class="lg:col-span-7 grid grid-cols-[minmax(0,1fr)_6.5rem] sm:grid-cols-[minmax(0,1fr)_11rem] text-xs sm:text-sm">
+            <div class="p-4 sm:p-8 pb-0 sm:pb-0 bg-white border-2 border-b-0 border-wire-dark rounded-t-wire">
+              <div class="bg-wire-dark text-white p-4 sm:p-5 sm:w-3/4">
+                <p class="text-xl sm:text-3xl font-bold tracking-wide">RUNGEL</p>
+                <p class="sm:text-lg">Иммунный, пихта и клюква</p>
+              </div>
+            </div>
+            <div class="pt-10 sm:pt-16"><div class="callout"><b class="block text-wire-dark">Наша этикетка</b>Внутри 14 стиков</div></div>
+
+            <div class="px-4 sm:px-8 py-5 sm:py-7 bg-white border-x-2 border-wire-dark">
+              <p class="flex items-center justify-center text-center min-h-[5rem] sm:min-h-[6rem] px-3 py-2 border-2 border-dashed border-wire-muted rounded-wire text-lg sm:text-2xl font-bold text-wire-dark [overflow-wrap:anywhere]" x-text="company.trim() || 'Логотип вашей компании'">Логотип вашей компании</p>
+            </div>
+            <div class="pt-12 sm:pt-16"><div class="callout"><b class="block text-wire-dark">Ваш логотип</b>На передней стороне</div></div>
+
+            <div class="px-4 sm:px-8 pb-6 sm:pb-8 bg-white border-2 border-t-0 border-wire-dark rounded-b-wire">
+              <div class="flex flex-col items-center justify-center text-center min-h-[8.5rem] sm:min-h-[10rem] p-4 sm:p-6 bg-wire-surface border-2 border-wire-dark rounded-2xl" aria-live="polite">
+                <p class="text-xl sm:text-3xl font-bold leading-tight text-wire-dark [text-wrap:balance]" x-text="occasions[occasion].title"></p>
+                <p class="mt-2 text-sm sm:text-base [text-wrap:balance]" x-show="occasions[occasion].note" x-text="occasions[occasion].note"></p>
+              </div>
+            </div>
+            <div class="pt-14 sm:pt-16"><div class="callout"><b class="block text-wire-dark">Наклейка к поводу</b>Праздник, вахта или просто так</div></div>
+          </div>
+        </div>
+
+        <h3 class="text-2xl md:text-3xl mt-14 md:mt-20 mb-2">Открытка внутри коробки</h3>
+        <p class="mb-6 max-w-2xl">Возьмите наш текст или пришлите свой. Подписать открытку можно от компании или лично от руководителя.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <figure class="flex flex-col">
+            <div class="grow flex flex-col justify-between gap-6 min-h-[17rem] p-6 bg-white border-2 border-wire-dark rounded-wire" aria-live="polite">
+              <div class="space-y-3 text-lg leading-snug text-wire-dark"><p x-text="occasions[occasion].card"></p><p x-text="greetings[to]"></p></div>
+              <p class="border-t border-wire-border pt-3 [overflow-wrap:anywhere]" x-text="company.trim() || 'Ваша компания'"></p>
+            </div>
+            <figcaption class="mt-2 text-sm">Лицевая сторона: слова от вас</figcaption>
+          </figure>
+          <figure class="flex flex-col">
+            <div class="grow flex flex-col justify-between gap-6 min-h-[17rem] p-6 bg-white border-2 border-wire-dark rounded-wire">
+              <div class="space-y-3 text-lg leading-snug text-wire-dark"><p>Здравствуйте! Этот ягодный гель мы сделали в Томске.</p><p>Открывайте по стику в день, запивать не нужно. Надеемся, вам будет вкусно.</p></div>
+              <p class="border-t border-wire-border pt-3">Команда RUNGEL</p>
+            </div>
+            <figcaption class="mt-2 text-sm">Оборот: пара слов от нас. Можно оставить пустым</figcaption>
+          </figure>
+          <figure class="flex flex-col sm:col-span-2 lg:col-span-1">
+            <img src="images/box-in-hands.webp" width="1656" height="1410" loading="lazy" alt="Коробка RUNGEL с новогодним рисунком, красной лентой и биркой «С заботой о вашей команде»" class="grow w-full min-h-0 lg:h-0 object-cover rounded-wire">
+            <figcaption class="mt-2 text-sm">Пример новогодней коробки. Бирку с поздравлением тоже можно заказать</figcaption>
+          </figure>
+        </div>
+
+        <dl class="mt-10 md:mt-14 grid md:grid-cols-2 gap-8 md:gap-10">
+          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">Как добавим логотип</dt><dd>До 500 коробок — наклейкой. Если коробок больше 500, напечатаем свою, с вашим логотипом.</dd></div>
+          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">Когда заказывать</dt><dd>Лучше за 14–30 дней до нужной даты. Если нужна своя коробка, ещё на 10 дней раньше.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 6. 14 ПОЖЕЛАНИЙ ===== -->
+    <section data-block="days" id="days" class="py-16 md:py-24 bg-wire-dark text-white [&_:focus-visible]:outline-white">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-8 md:mb-12">
+          <h2 class="h2 !text-white lg:col-span-6">Пожелание к каждому стику</h2>
+          <p class="lg:col-span-6 md:text-lg">В коробке 14 стиков, и к ним можно добавить 14 коротких пожеланий. Человек достаёт стик, читает пожелание и вспоминает, от кого подарок.</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-6 lg:gap-12 items-stretch">
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-3 content-center" role="group" aria-label="Пожелания по дням">
+            <template x-for="(w, i) in wishes" :key="i">
+              <button type="button" @click="day = i" :aria-pressed="day === i" :aria-label="'Пожелание ' + (i + 1)" class="min-h-[4rem] sm:min-h-[6rem] border rounded-wire text-lg sm:text-2xl font-bold transition-colors" :class="day === i ? 'bg-white text-wire-dark border-white' : 'border-white/50 hover:bg-white/10'" x-text="i + 1"></button>
+            </template>
+          </div>
+          <div class="flex flex-col justify-between gap-6 min-h-[15rem] p-6 md:p-8 bg-white text-wire-text rounded-2xl" aria-live="polite">
+            <p class="text-sm">Пожелание <span x-text="day + 1"></span> из 14</p>
+            <p class="text-xl md:text-3xl leading-snug font-medium text-wire-dark [text-wrap:balance]" x-text="wishes[day]"></p>
+          </div>
+        </div>
+        <div class="mt-8 md:mt-10 grid md:grid-cols-2 gap-4 lg:gap-12">
+          <p>Кстати, с 23 февраля по 8 марта 2027 года включительно ровно 14 дней: по пожеланию на каждый день от праздника до праздника.</p>
+          <p>Это примеры. Подготовим пожелания для вашей компании. Сделать их карточками или одним вкладышем, решим вместе и посчитаем отдельно.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. ПРОИЗВОДИТЕЛЬ ===== -->
+    <section data-block="maker" id="maker" class="py-16 md:py-24 bg-wire-surface">
       <div class="wrap">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           <div class="lg:col-span-7">
@@ -199,9 +313,9 @@
               <p>Потом сделали гели на каждый день: на работу, в дорогу, на прогулку. Открываются они так же легко, но углеводов в них меньше, зато есть набор витаминов.</p>
               <p>Рецептуру разработали в партнёрстве с Сибирским государственным медицинским университетом. Гели делаем сами, на своём производстве в Томске.</p>
             </div>
-            <p class="photo !p-3 mt-6 w-52 h-16">Знак SIBMED</p>
+            <p class="!bg-white photo !p-3 mt-6 w-52 h-16">Знак SIBMED</p>
           </div>
-          <div class="lg:col-span-5 photo h-64 lg:h-[27rem]"><span>Фото: производство в Томске</span></div>
+          <div class="lg:col-span-5 !bg-white photo h-64 lg:h-[27rem]"><span>Фото: производство в Томске</span></div>
         </div>
 
         <dl class="mt-10 md:mt-14 grid sm:grid-cols-3 gap-6 md:gap-10">
@@ -214,8 +328,8 @@
           <div class="lg:col-span-7">
             <h3 class="text-xl md:text-2xl mb-5">Что спортсмены говорят о наших спортивных гелях</h3>
             <div class="grid md:grid-cols-2 gap-4">
-              <figure class="tile"><blockquote>«Мне нравится их консистенция, вкус не приторный и горло не дерёт, очень приятные гели».</blockquote><figcaption class="text-sm"><b class="block text-wire-dark">Елена Мельникова</b>мастер спорта международного класса по альпинизму</figcaption></figure>
-              <figure class="tile"><blockquote>«Вкус в меру сладкий, не приторный, после употребления не хочется запить водой».</blockquote><figcaption class="text-sm"><b class="block text-wire-dark">Татьяна Ульянова</b>легкоатлет, трейлраннер</figcaption></figure>
+              <figure class="tile !bg-white"><blockquote>«Мне нравится их консистенция, вкус не приторный и горло не дерёт, очень приятные гели».</blockquote><figcaption class="text-sm"><b class="block text-wire-dark">Елена Мельникова</b>мастер спорта международного класса по альпинизму</figcaption></figure>
+              <figure class="tile !bg-white"><blockquote>«Вкус в меру сладкий, не приторный, после употребления не хочется запить водой».</blockquote><figcaption class="text-sm"><b class="block text-wire-dark">Татьяна Ульянова</b>легкоатлет, трейлраннер</figcaption></figure>
             </div>
           </div>
           <div class="lg:col-span-5">
@@ -230,72 +344,7 @@
       </div>
     </section>
 
-    <!-- ===== 6. НАБОР ===== -->
-    <section data-block="set" id="set" class="py-16 md:py-24 bg-wire-surface">
-      <div class="wrap">
-        <div class="max-w-3xl mb-8 md:mb-12">
-          <h2 class="h2 mb-4">Набор с вашим логотипом</h2>
-          <p class="md:text-lg">Это коробка с 14 стиками геля «Иммунный» с пихтой и клюквой. Добавим на неё логотип вашей компании и поздравление. Такой подарок не останется пылиться на полке: его съедят.</p>
-        </div>
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div class="lg:col-span-8">
-            <!-- передняя сторона коробки и подписи к её частям -->
-            <div class="grid grid-cols-[minmax(0,1fr)_6.5rem] sm:grid-cols-[minmax(0,1fr)_12rem] text-xs sm:text-sm" aria-live="polite">
-              <div class="p-4 sm:p-8 pb-0 sm:pb-0 bg-white border-2 border-b-0 border-wire-dark rounded-t-wire">
-                <div class="bg-wire-dark text-white p-4 sm:p-6 sm:w-3/4">
-                  <p class="text-xl sm:text-3xl font-bold tracking-wide">RUNGEL</p>
-                  <p class="sm:text-lg">Иммунный, пихта и клюква</p>
-                </div>
-              </div>
-              <div class="pt-10 sm:pt-16"><div class="relative pt-2 pl-2 sm:pl-4 border-t border-wire-dark before:absolute before:-top-[4px] before:-left-1 before:w-[7px] before:h-[7px] before:rounded-full before:bg-wire-dark"><b class="block text-wire-dark">Наша этикетка</b>Внутри 14 стиков, по одному в день</div></div>
-
-              <div class="px-4 sm:px-8 py-6 sm:py-10 bg-white border-x-2 border-wire-dark">
-                <p class="flex items-center justify-center text-center min-h-[5rem] sm:min-h-[7rem] px-3 py-2 border-2 border-dashed border-wire-muted rounded-wire text-lg sm:text-3xl font-bold text-wire-dark [overflow-wrap:anywhere]" x-text="company.trim() || 'Логотип вашей компании'">Логотип вашей компании</p>
-              </div>
-              <div class="pt-14 sm:pt-20"><div class="relative pt-2 pl-2 sm:pl-4 border-t border-wire-dark before:absolute before:-top-[4px] before:-left-1 before:w-[7px] before:h-[7px] before:rounded-full before:bg-wire-dark"><b class="block text-wire-dark">Ваш логотип</b>На передней стороне коробки</div></div>
-
-              <div class="relative pb-6 sm:pb-10 bg-white border-2 border-t-0 border-wire-dark rounded-b-wire">
-                <div class="h-5 sm:h-7 bg-wire-muted" aria-hidden="true"></div>
-                <div class="relative mx-auto w-[82%] sm:w-3/5 -mt-1 pt-8 pb-5 px-4 sm:px-6 bg-white border-2 border-wire-dark rounded-xl text-center">
-                  <span class="absolute top-2.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full border-2 border-wire-dark" aria-hidden="true"></span>
-                  <p class="text-sm sm:text-lg leading-snug text-wire-dark [text-wrap:balance]" x-text="greetings[to]"></p>
-                </div>
-              </div>
-              <div class="pt-14 sm:pt-20"><div class="relative pt-2 pl-2 sm:pl-4 border-t border-wire-dark before:absolute before:-top-[4px] before:-left-1 before:w-[7px] before:h-[7px] before:rounded-full before:bg-wire-dark"><b class="block text-wire-dark">Ваше поздравление</b>Бирка на ленте</div></div>
-            </div>
-            <p class="mt-4 text-sm">Это схема коробки. Настоящий макет согласуем с вами до печати. Логотип и поздравление считаем отдельно от цены набора.</p>
-          </div>
-
-          <div class="lg:col-span-4 space-y-6">
-            <h3 class="text-xl md:text-2xl">Примерьте на свою компанию</h3>
-            <div>
-              <label for="company" class="block font-medium text-wire-dark mb-2">Название компании</label>
-              <input id="company" type="text" maxlength="40" class="field" x-model="company" autocomplete="organization">
-            </div>
-            <fieldset>
-              <legend class="font-medium text-wire-dark mb-2">Кому подарок</legend>
-              <div class="flex flex-wrap gap-2">
-                <template x-for="k in Object.keys(greetings)" :key="k">
-                  <label class="inline-flex items-center min-h-[44px] px-4 border border-wire-text rounded-wire cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px]" :class="to === k ? 'bg-wire-dark text-white' : 'bg-white'"><input type="radio" name="to" class="sr-only" :value="k" x-model="to"><span x-text="k"></span></label>
-                </template>
-              </div>
-            </fieldset>
-            <a href="#order" class="btn w-full">Запросить расчёт с логотипом</a>
-            <figure class="pt-2">
-              <img src="images/box-in-hands.webp" width="1656" height="1410" loading="lazy" alt="Коробка RUNGEL с новогодним рисунком, красной лентой и биркой «С заботой о вашей команде»" class="w-full rounded-wire">
-              <figcaption class="mt-2 text-sm">Пример: новогоднее оформление</figcaption>
-            </figure>
-          </div>
-        </div>
-        <dl class="mt-10 md:mt-14 grid md:grid-cols-3 gap-8 md:gap-10">
-          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">Как добавим логотип</dt><dd>До 500 коробок — наклейкой. Если коробок больше 500, напечатаем свою, с вашим логотипом.</dd></div>
-          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">Где будет поздравление</dt><dd>На бирке, наклейке или открытке. Можем вложить и 14 коротких пожеланий, по одному к каждому стику.</dd></div>
-          <div class="border-t border-wire-dark pt-5"><dt class="text-lg font-bold text-wire-dark mb-2">К 23 Февраля и 8 Марта</dt><dd>Закажите за 14⁠–⁠30 дней до праздника. Если нужна своя коробка, ещё на 10 дней раньше.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ===== 7. СТОИМОСТЬ И ЗАКАЗ ===== -->
+    <!-- ===== 8. СТОИМОСТЬ И ЗАКАЗ ===== -->
     <section data-block="price" id="price" class="py-16 md:py-24">
       <div class="wrap">
         <h2 class="h2 mb-6 md:mb-8">Сколько стоит набор</h2>
@@ -303,7 +352,7 @@
           <div>
             <p class="text-5xl md:text-8xl font-bold leading-none text-wire-dark whitespace-nowrap">2 990 ₽</p>
             <p class="mt-4 md:text-lg max-w-xl">Это розничная цена коробки с 14 стиками. На большой заказ дадим скидку: напишите, сколько нужно коробок, и мы назовём вашу цену.</p>
-            <p class="mt-3 max-w-xl">Логотип, поздравление и доставку считаем отдельно: их цена зависит от количества, оформления и города.</p>
+            <p class="mt-3 max-w-xl">Логотип, наклейку, открытку, пожелания и доставку считаем отдельно: их цена зависит от количества, оформления и города.</p>
           </div>
           <div class="shrink-0 flex flex-col gap-2 md:items-center">
             <a href="#order" class="btn w-full md:w-auto">Запросить расчёт</a>
@@ -346,7 +395,7 @@
       </div>
     </section>
 
-    <!-- ===== 8. ДОСТАВКА И ОПЛАТА ===== -->
+    <!-- ===== 9. ДОСТАВКА И ОПЛАТА ===== -->
     <section data-block="delivery" id="delivery" class="pb-16 md:pb-24">
       <div class="wrap">
         <h2 class="h2 mb-8 md:mb-12">Доставка и оплата</h2>
@@ -371,7 +420,7 @@
       </div>
     </section>
 
-    <!-- ===== 9. ВОПРОСЫ ===== -->
+    <!-- ===== 10. ВОПРОСЫ ===== -->
     <section data-block="faq" id="faq" class="py-16 md:py-24 bg-wire-surface">
       <div class="wrap">
         <h2 class="h2 mb-8 md:mb-12">Что ещё спрашивают</h2>
@@ -396,7 +445,7 @@
       </div>
     </section>
 
-    <!-- ===== 10. ЗАЯВКА ===== -->
+    <!-- ===== 11. ЗАЯВКА ===== -->
     <section data-block="order" id="order" x-ref="order" class="py-16 md:py-24">
       <div class="wrap">
         <div class="grid lg:grid-cols-12 border-2 border-wire-dark rounded-2xl overflow-hidden">
@@ -422,6 +471,7 @@
 
           <div class="lg:col-span-8 p-6 md:p-10">
           <form x-show="!sent" @submit.prevent="submit()" novalidate class="flex flex-col gap-6">
+            <p x-show="styled" x-cloak class="flex items-center justify-between gap-4 bg-wire-surface border border-wire-border rounded-wire px-4 py-2"><span>Оформление: <span x-text="occasion + ', ' + to.toLowerCase()"></span></span> <button type="button" @click="styled = false" class="min-h-[44px] underline">Убрать</button></p>
             <p x-show="regular" x-cloak class="flex items-center justify-between gap-4 bg-wire-surface border border-wire-border rounded-wire px-4 py-2">Тема: регулярные поставки <button type="button" @click="regular = false" class="min-h-[44px] underline">Убрать</button></p>
 
             <div class="grid sm:grid-cols-2 gap-x-5 gap-y-6 items-start">
@@ -438,7 +488,7 @@
             <fieldset>
               <legend class="font-medium text-wire-dark mb-2">К какой дате</legend>
               <div class="flex flex-wrap gap-2">
-                <template x-for="w in ['23 Февраля', '8 Марта', 'Другая дата', 'Пока не знаю']" :key="w">
+                <template x-for="w in ['23 Февраля', '8 Марта', 'Другая дата', 'Пока не знаю']" :key="w">
                   <label class="inline-flex items-center min-h-[44px] px-4 border border-wire-text rounded-wire cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px]" :class="when === w && 'bg-wire-dark text-white'"><input type="radio" name="when" class="sr-only" :value="w" x-model="when"><span x-text="w"></span></label>
                 </template>
               </div>
@@ -485,15 +535,41 @@
 
   <script>
     document.addEventListener('alpine:init', () => Alpine.data('page', () => ({
-      menu: false, bar: false, company: '', to: 'Сотрудникам', copied: false,
-      contact: '', consent: false, when: 'Пока не знаю', regular: false, sample: false, sent: false,
+      menu: false, bar: false, occasion: '23 Февраля', day: 0, company: '', to: 'Сотрудникам', copied: false,
+      contact: '', consent: false, when: 'Пока не знаю', autoWhen: 'Пока не знаю', styled: false, regular: false, sample: false, sent: false,
       errors: { contact: false, consent: false },
-      links: [['#gel', 'Состав'], ['#maker', 'О нас'], ['#set', 'Набор'], ['#price', 'Стоимость'], ['#delivery', 'Доставка и оплата'], ['#faq', 'Вопросы']],
+      links: [['#gel', 'Состав'], ['#set', 'Набор'], ['#days', 'Пожелания'], ['#maker', 'О нас'], ['#price', 'Стоимость'], ['#delivery', 'Доставка и оплата'], ['#faq', 'Вопросы']],
       greetings: {
         'Сотрудникам': 'Спасибо за всё, что мы сделали вместе. Берегите себя.',
         'Партнёрам': 'Спасибо за доверие. Пусть общих планов прибавится, а согласований станет меньше.',
         'Клиентам': 'Спасибо, что выбираете нас. Нам нравится с вами работать.'
       },
+      get recipients() { return this.occasion === 'Начало вахты' ? ['Сотрудникам'] : Object.keys(this.greetings); },
+      occasions: {
+        '23 Февраля': { title: 'С 23 Февраля!', note: 'Спасибо, что на вас можно положиться', card: 'Поздравляем с 23 Февраля! Пусть на всё важное хватает и сил, и времени.' },
+        '8 Марта': { title: 'С 8 Марта!', note: 'Пусть найдётся время и на себя', card: 'Поздравляем с 8 Марта! Пусть этой весной будет больше солнечных дней и приятных встреч.' },
+        'День рождения': { title: 'С днём рождения!', note: 'Сегодня можно никуда не спешить', card: 'Поздравляем с днём рождения! Пусть этот день пройдёт так, как хочется вам.' },
+        'Профессиональный праздник': { title: 'С профессиональным праздником!', note: 'Здорово, когда человек любит своё дело', card: 'Поздравляем с профессиональным праздником! Вы отлично знаете своё дело, и это видно.' },
+        'Новый год': { title: 'Попробуйте Новый год на вкус', note: '', card: 'С Новым годом! Пусть в нём будет больше хороших новостей и свободных вечеров.' },
+        'Начало вахты': { title: 'Хорошей вахты!', note: 'И лёгкой дороги домой', card: 'Хорошей вахты! Пусть смены проходят спокойно, а дома вас ждут с хорошими новостями.' },
+        'Без повода': { title: 'Просто так', note: 'Захотелось сказать вам спасибо', card: 'Праздника сегодня нет. Просто захотелось сделать вам приятное.' }
+      },
+      wishes: [
+        'Пусть сегодня найдётся время пройтись пешком. Можно без маршрута и без цели.',
+        'Желаем, чтобы после работы оставались силы на самое интересное.',
+        'Пусть хорошие новости приходят без предварительного созвона.',
+        'Желаем провести вечер с теми, по кому давно соскучились.',
+        'Пусть однажды в вашем календаре обнаружится совершенно свободный день.',
+        'Желаем выспаться так, чтобы проснуться раньше будильника.',
+        'Пусть выходных хватает на всё, что вы запланировали. Включая планы ничего не делать.',
+        'Желаем почаще бывать там, где телефон достают только ради фотографий.',
+        'Пусть сегодня найдётся время на книгу, в которой закладка давно лежит на одной и той же странице.',
+        'Желаем, чтобы от «надо бы встретиться» до «я уже подъезжаю» проходило меньше времени.',
+        'Пусть у вас будет занятие, ради которого не жалко встать пораньше даже в воскресенье.',
+        'Желаем иногда задерживаться за завтраком. Просто потому, что никуда не нужно спешить.',
+        'Пусть скоро появится очень приятная причина взять отпуск.',
+        'Пусть сегодня о вас кто-нибудь позаботится. А если все заняты, позаботьтесь о себе сами.'
+      ],
       nutrients: [
         ['Витамин A', '400 мкг', '50'], ['Витамин B₆', '1 мг', '50'], ['Витамин B₉', '0,1 мг', '50'],
         ['Витамин B₁₂', '0,5 мкг', '50'], ['Витамин C', '30 мг', '50'], ['Витамин D₃', '2,5 мкг', '50'],
@@ -501,7 +577,7 @@
       ],
       terms: [
         ['Входит в 2 990 ₽', 'Коробка и 14 стиков геля «Иммунный»'],
-        ['Считаем отдельно', 'Логотип, поздравление и доставку'],
+        ['Считаем отдельно', 'Логотип, наклейку, открытку, пожелания и доставку'],
         ['Минимальный заказ', 'Одна коробка'],
         ['Скидка', 'За объём. Размер зависит от количества коробок, назовём в расчёте']
       ],
@@ -533,7 +609,15 @@
         ];
       },
       get pitch() {
-        return 'Ягодный гель RUNGEL — подарок, который съедят, а не уберут в шкаф.\n\nВ стике половина суточной нормы шести витаминов и селена. Запивать не нужно.\n\nВ коробке 14 стиков, в розницу 2 990 ₽, за объём скидка. Логотип, поздравление и доставка отдельно.\n\nДелают в Томске, рецептура разработана в партнёрстве с СибГМУ.\n\nПодробности: ' + this.pageUrl;
+        return 'Корпоративный подарок с пользой: ягодный гель RUNGEL с витаминами. Его съедят, а не уберут в шкаф.\n\nВ стике половина суточной нормы шести витаминов и селена. Запивать не нужно.\n\nВ коробке 14 стиков, в розницу 2 990 ₽, за объём скидка. Оформят под праздник и добавят логотип. Оформление и доставку считают отдельно.\n\nДелают в Томске, рецептура разработана в партнёрстве с СибГМУ.\n\nПодробности: ' + this.pageUrl;
+      },
+      // срабатывает и по клику на уже выбранный повод, поэтому не $watch
+      pickOccasion(o) {
+        this.occasion = o; this.styled = true;
+        if (!this.recipients.includes(this.to)) this.to = this.recipients[0];
+        // дату праздника подставляем в заявку, но не трогаем дату, которую посетитель выбрал сам
+        if (this.when !== this.autoWhen) return;
+        this.when = this.autoWhen = ['23 Февраля', '8 Марта'].includes(o) ? o : 'Пока не знаю';
       },
       init() {
         const seen = { hero: true, order: false };
